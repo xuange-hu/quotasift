@@ -1,0 +1,10 @@
+{
+  "policies": [
+    {"name":"global-read","tenant":"*","limit":100,"burst":50,"methods":["GET"]},
+    {"name":"write","tenant":"acme","limit":0,"burst":10,"methods":["POST"]}
+  ],
+  "endpoints": [
+    {"path":"/orders","method":"POST","tenant":"acme","write":true},
+    {"path":"/health","method":"GET","tenant":"acme","write":false}
+  ]
+}
