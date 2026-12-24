@@ -6,10 +6,28 @@ API quota and rate-limit fairness verifier。零依赖 Python 3.10+；text/json 
 
 ```bash
 cd quotasift
-python -m pip install -e .
+python -m pip install "quotasift @ git+https://github.com/xuange-hu/quotasift@v1"
 python -m quotasift --config config/example.json
 python -m quotasift --config config/example.json --format json
 python -m quotasift --config config/example.json --fail-on high
+```
+
+第一条命令输出：
+
+```text
+quotasift report
+  policies    : 2
+  endpoints   : 2
+  findings    : 3
+  effective acme:GET: 100/window
+  effective acme:POST: 0/window
+  [critical] QS004 example.json:4 non-positive limit
+             evidence: policy=write limit=0
+  [high    ] QS002 example.json:3 shared cross-tenant bucket
+             evidence: policy=global-read tenant=* (shared bucket)
+  [medium  ] QS003 example.json:3 burst below sustained limit
+             evidence: policy=global-read burst=50 limit=100
+  note: effective quota is the minimum matching limit; tenant='*' policies are shared buckets
 ```
 
 ## 设计要点
